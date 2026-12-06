@@ -1,16 +1,20 @@
 <h3> # Django-First </h3>
 
-<p> 
+<p>
 # Repo to Local
 git clone <repo-url>
 cd <folder>
 git pull origin main
+</p>
 
+<p>
 # Local to Repo (Update)
 git add .
 git commit -m "update"
 git push origin main
+</p>
 
+<p>
 # Local to Repo (New)
 git init
 git add .
