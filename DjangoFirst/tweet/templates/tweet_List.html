@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Chai or tweet
+{% endblock  %}
+
+{% block content %}
+
+<h1 class="text-center mt-4">Welcome to Chai's Django Project</h1>
+
+<a class="btn bg-primary" href="{% url "tweet_create" %}">Create a tweet</a>
+
+<div class="container row gap-3">
+    {% for tweet in tweets %}
+    <section class="card" style="max-width: 320px">
+        <img src="{{tweet.photos.url}}" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h4 class="card-title">{{tweet.user.username}}</h4>
+            <p class="card-text">{{tweet.text}}</p>
+            <a href="{% url 'tweet_edit' tweet.id %}" class="btn-solid theme-primary">Edit</a>
+            <a href="{% url 'tweet_delete' tweet.id %}" class="btn-solid theme-danger">Delete</a>
+        </div>
+    </section>
+    {% endfor %}
+</div>
+
+{% endblock  %}
