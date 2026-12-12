@@ -52,8 +52,20 @@
                 <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
                 <button class="btn-outline theme-success" type="submit">Search</button>
                 <svg class="bi" width="16" height="16"><use href="#search" /></svg>
-            </button>
             </form>
+            <a href="{% url "tweet_list" %}" class="btn bg-primary mx-2">Tweet Home</a>
+
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url "logout" %}">
+                {% csrf_token %}
+                <button class="btn bg-danger" type="submit">Logout</button>
+            </form>
+            {% else %}
+            <a href="{% url "register" %}" class="btn bg-primary mx-2">Register</a>
+            <a href="{% url "login" %}" class="btn bg-success mx-2">Login</a>
+
+            
+            {% endif %}
         </div>
         </dialog>
     </div>

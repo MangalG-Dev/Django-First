@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Login Form</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button class="brn bg-primary">Login</button>
+</form>
+<p>Don't Have an Account ? <a href="{% url "register" %}">Register Here</a></p>
+
+{% endblock  %}

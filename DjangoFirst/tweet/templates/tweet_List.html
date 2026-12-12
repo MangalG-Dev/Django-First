@@ -13,12 +13,20 @@ Chai or tweet
 <div class="container row gap-3">
     {% for tweet in tweets %}
     <section class="card" style="max-width: 320px">
-        <img src="{{tweet.photos.url}}" class="card-img-top" alt="...">
+        {% if tweet.photo %}
+        <img src="{{tweet.photo.url}}" class="card-img-top" alt="...">
+        {% endif %}
+        
         <div class="card-body">
             <h4 class="card-title">{{tweet.user.username}}</h4>
             <p class="card-text">{{tweet.text}}</p>
+
+            {% if tweet.user == user %}
+
             <a href="{% url 'tweet_edit' tweet.id %}" class="btn-solid theme-primary">Edit</a>
             <a href="{% url 'tweet_delete' tweet.id %}" class="btn-solid theme-danger">Delete</a>
+
+            {% endif %}
         </div>
     </section>
     {% endfor %}
