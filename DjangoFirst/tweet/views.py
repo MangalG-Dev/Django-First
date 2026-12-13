@@ -11,7 +11,7 @@ def index(request):
     return render(request, 'index.html')
 
 
-def tweet_list(request):
+def tweet_List(request):
     tweets = Tweet.objects.all().order_by('-created_at')
     return render(request, 'tweet_list.html', {'tweets' : tweets})
 
