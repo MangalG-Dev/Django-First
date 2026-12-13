@@ -3,7 +3,7 @@ from . import views
 
 urlpatterns = [
     # path('', views.index, name= 'index'),
-    path('', views.tweet_List, name= 'tweet_list'),
+    path('', views.tweet_list, name= 'tweet_list'),
 
     path('create/', views.tweet_create, name= 'tweet_create'),
 
