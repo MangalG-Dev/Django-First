@@ -1,5 +1,5 @@
 
-<!-- https://django-first-bxsg.onrender.com/ -->
+https://django-first-bxsg.onrender.com
 
 
 <h3> # Django-First </h3>
